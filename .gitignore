@@ -1,0 +1,30 @@
+# External repos & toolchains (too large for GitHub)
+AURIX_code_examples/
+tricore-toolchain/
+tricore-build/
+
+# Archives & vendor installers
+*.tar.gz
+*.deb
+*.exe
+*.part
+
+# Compiled host binaries
+/das_probe
+/das_memtest
+/das_flash
+/das_read
+/das_run
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+
+# Firmware build outputs
+projects/*/build/
+*.elf
+*.hex
+*.bin
+*.map
+*.o
+*.d

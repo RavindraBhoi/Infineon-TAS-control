@@ -1,0 +1,12 @@
+# udev rules for Infineon AURIX TC3x7 TriBoard / miniWiggler / FTDI USB-UART
+# Install with:
+#   sudo cp 99-aurix-triboard.rules /etc/udev/rules.d/
+#   sudo udevadm control --reload-rules && sudo udevadm trigger
+
+# Infineon Technologies AG (miniWiggler / DAS / OCDS onboard debugger)
+SUBSYSTEM=="usb", ATTR{idVendor}=="058b", MODE="0666", GROUP="plugdev"
+SUBSYSTEM=="tty", ATTRS{idVendor}=="058b", MODE="0660", GROUP="dialout"
+
+# FTDI USB-to-Serial / JTAG (used on many TriBoard revisions)
+SUBSYSTEM=="usb", ATTR{idVendor}=="0403", MODE="0666", GROUP="plugdev"
+SUBSYSTEM=="tty", ATTRS{idVendor}=="0403", MODE="0660", GROUP="dialout"
